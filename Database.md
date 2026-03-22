@@ -23,7 +23,7 @@
 |Mckoi||✔|✔|
 |MimerSQL||✔|✔|
 |MonetDB||✔|✔|
-|MySQL|aurora clustrix drizzle<br>memsql singlestore<br>tidb|✔|✔|
+|MySQL|aurora clustrix drizzle<br>mariadb memsql<br>singlestore tidb|✔|✔|
 |Neo4j||✔|✔|
 |Netezza||✔
 |NuoDB||✔

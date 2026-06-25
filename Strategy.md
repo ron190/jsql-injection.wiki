@@ -156,6 +156,11 @@ registrar -. forward<br>3️⃣ .-> dns
 model -. "select version().bob.com<br>1️⃣" .-> mysql
 dns -.-> model
 ```
+```sh
+select row and call dns domain then wait and read dns server logs
+
+↘️ ~14 chars in 1 request
+```
 
 <hr>
 

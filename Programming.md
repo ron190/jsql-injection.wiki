@@ -52,15 +52,7 @@ External static code platforms are also triggered on code push and are producing
 The following diagram shows the global `💉jSQL` architecture, it describes the components that run on `GitHub Actions` during the CI/CD process:
 ```mermaid
 graph
-junit(JUnit Tests)
-subgraph jSQL Injection
-    gui(GUI)
-    model("💉Model")
-end
-subgraph Spring
-    api([/api])
-    admin([/admin-page])
-end
+
 subgraph Memory
     memory-other[("
         HSQLDB
@@ -70,14 +62,7 @@ subgraph Memory
         H2
     ")]   
 end
-subgraph DockerLamp [Docker]
-    subgraph "Apache<br>PHP: mysqli mysql pdo"
-        direction LR
-        mysql[(MySQL Postgres<br>Derby HSQLDB<br>SQLite H2)]
-        shell(["exploit"])
-        passwd(["file"])  
-    end   
-end
+
 subgraph DockerDdbOnly [Docker]
     docker-other[("
         Oracle Cubrid 
@@ -88,12 +73,34 @@ subgraph DockerDdbOnly [Docker]
         Vertica
     ")]   
 end
+
+subgraph DockerLamp [Docker]
+    subgraph "Apache<br>PHP: mysqli mysql pdo"
+
+        mysql[(MySQL Postgres<br>Derby HSQLDB<br>SQLite H2)]
+        shell(["exploit"])
+        passwd(["file"])  
+    end   
+end
+
+subgraph Spring
+    admin([/admin-page])
+    api([/api])
+end
+
+subgraph jSQL Injection
+    gui(GUI)
+    model("💉Model")
+end
+
+junit(JUnit Tests)
+
 gui -. "call" .-> shell
 mysql -. create .-> shell
 mysql -. read/write .-> passwd
 junit -.-> gui
 junit --> model
-model & gui -.-> admin
+gui & model -.-> admin
 model --> api
 api --> mysql & DockerDdbOnly & Memory
 ```

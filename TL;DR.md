@@ -3,7 +3,7 @@
 TL;DR:
 
 - Automatic injection of 35 database engines : `Access`, `Altibase`, `Clickhouse`, `C-treeACE`, `CUBRID`, `DB2`, `Derby`, `Duckdb`, `Exasol`, `Firebird`, `FrontBase`, `H2`, `Hana`, `HSQLDB`, `Informix`, `Ingres`, `InterSystems-IRIS`, `MaxDB`, `Mckoi`, `MimerSQL`, `MonetDB`, `MySQL`, `Neo4j`, `Netezza`, `NuoDB`, `Oracle`, `Postgres`, `Presto`, `SQLite`, `SQL Server`, `Spanner`, `Sybase`, `Teradata`, `Vertica` and `Virtuoso`
-- Identification and injection of 3 clone engines : `CockroachDB`, `Dameng`, `Greenplum`, `MariaDB` 
+- Identification and injection of 4 clone engines : `CockroachDB`, `Dameng`, `Greenplum`, `MariaDB` 
 - Multiple injection strategies : `Union`, `Stack`, `Error`, `Dns`, `Multibit`, `Blind bit`, `Blind bin`, `Time bit` and `Time bin`
 - Various injection processes : `Default`, `Zip`, `Dios`
 - Database fingerprint : Basic error, Order By error, Blind engine specific query

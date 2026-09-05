@@ -1,8 +1,8 @@
-`💉jSQL` is checking for the slowest to the fastest strategy in order to identify the best usable and to get rows efficiently.
+`💉jSQL` is checking from the slowest to the fastest strategy in order to identify the best usable one and getting rows efficiently.
 
 The slowest strategy gets a single character bit-by-bit with 7 requests, the fastest strategy gets large chunks of text with a single query.
 
-The simplest strategy shows the rows directly in the source page, the worst usable strategy does not even display anything.
+The simplest strategy shows the rows directly in the source page, the worst usable strategy is not even based on anything displayed in the page.
 
 > [!NOTE]
 > Create an [issue](https://github.com/ron190/jsql-injection/issues) to share additional strategies you know.
@@ -27,7 +27,7 @@ select row then show row
 <hr>
 
 ## 2. Stack — `; [select]`
-Strategy is basically identical and as efficient as `Union`, though `Stack` feature is not proposed by all engines thus less frequently encountered. It can also trigger strategy `Time`.
+This strategy is basically identical to `Union` and also as efficient, though `Stack` query is working on few number of engines thus less frequently encountered. It can also trigger strategy `Time`.
 ```sh
 select row then show row
 
@@ -37,7 +37,7 @@ select row then show row
 <hr>
 
 ## 3. Error — `cast([select] as numeric)`
-Database engines may contain buggy syntax processor which can be triggered by a specific forged SQL query. The result appears directly in the error message returned by the database, however with a size usually reduced significantly.
+Database engine may run a buggy syntax processor which can be triggered by a specific forged SQL query. The result appears directly in the error message returned by the database, however with a size usually reduced significantly.
 
 Error strategy gets the SQL result directly in the response so it's still really efficient, particularly useful when `Union` strategy is not working, even for query whose purpose is not to return any result like `INSERT`, `UPDATE` and `DELETE`.
 ```sh
@@ -51,7 +51,7 @@ select row then show row in internal error message
 ## 4. Blind — `and [select]=true`
 You may not get the result directly in the response for various reasons, nevertheless the target may still answer back to your query and display a specific given text for a specific query.
 
-It means you can query the database and confirm or infirm any statement and receive the answer `Yes` or `No`, depending on the text existing in the response or not.
+It means you can query the database and confirm or infirm any statement by interpreting the answer as a `Yes` or `No`, depending on the text existing in the response or not.
 
 ### 4.a Blind bit — in parallel
 Given that each letter can be translated into its ASCII integer code, which in turn can be split into its binary components :
@@ -75,7 +75,7 @@ As any letter can be translated into its ASCII integer code from a range between
 So you test that the char is up or below the mid range boundary, then continue until the mid boundary is reduced to its minimum, to finally identify the char :
 ```
 char:'a' ➡️ ascii:97 ➡️ bin search 97 in range 32 and 127 ?
-32> 🟢mid>=79? >127 ➡️ 79> 🔴mid>=103? >127 ➡️ ... ➡️ 97> 🟢mid>=97? >97
+32> 🟢mid>=79? >127 ➡️ 79> 🔴mid>=103? >127 ➡️ ... ➡️ 97> 🟢mid=97 >97
 ```
 
 So you query char-by-char but you wait for each boundary checks in sequence, as it prevents parallel execution.
@@ -91,7 +91,7 @@ else 🔴 show page B
 <hr>
 
 ## 5. Time — `and if([select]=true, sleep())`
-When the target does not even return anything in the page, no SQL result, no specific text related to the query, you can still create statement confirmation for `Yes` or `No` using the delay required to answer.
+When the target does not even return anything in the page, no SQL result, no specific text related to the query, you can still create statement confirmation for `Yes` or `No` based on the delay required to answer.
 
 Like `Blind` the entire result is built either bit-by-bit or by mid boundaries, it's also even slower than `Blind` and strongly depends on the network quality and on the target reliability, consequently corrupted chars are possible when loading time is not reliable.
 
@@ -112,9 +112,9 @@ else 🔴 no sleep
 <hr>
 
 ## 6. Multibit — `url?id=[select]`
-Bitwise chars are processed more efficiently than `Blind` when get groups of bits, yet the target requires a set of 7 distinct responses to match any of the possible groups of triple `Yes` and `No` combination.
+Bitwise char parts are processed more efficiently than `Blind` when getting multiple bits using one query, yet the target requires to produce a set of 7 distinct responses to match any of the possible groups of triple `Yes` and `No` combination.
 
-Typical use case is a market site loading pages by id and that returns distinct content for each id (eg. `?id=1`, `?id=2`, etc).
+Typical use case is a market site loading product page by id which returns a distinct content for each id (eg. `?id=1`, `?id=2`, etc).
 ```sh
      if Nth bit-group of char X in row is 000 then 🔴🔴🔴 show page A
 else if Nth bit-group of char X in row is 001 then 🔴🔴🟢 show page B
@@ -130,11 +130,11 @@ else if Nth bit-group of char X in row is 111 then 🟢🟢🟢 show page G
 
 ## 7. DNS — `and call([select].bob.com)`
 
-This literal out-of-band strategy calls your web domain using SQL result as a subdomain, so your domain then forward the DNS query to your machine that runs a local DNS server embedded into jSQL to fetch the result.
+This literal out-of-band strategy calls your web domain with the SQL result forming the subdomain, so your domain then forwards the DNS query to your machine that is running a local DNS server embedded into jSQL in order to fetch the result.
 
 Multiple factors are limiting the content like the domain length and chars, but aggregating all the chunks is still faster than querying all the bits.
 
-To easily test the strategy locally on a compatible database like MySQL, just set your system DNS address to your own computer address instead of the usual box address.
+To easily test the strategy locally on a compatible database like MySQL and UNC system like windows, just set your system DNS address to your own computer address instead of setting your usual box address.
 ```mermaid
 graph LR
 subgraph "Registrar<br>or Local DNS"
